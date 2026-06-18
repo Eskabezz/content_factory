@@ -1,0 +1,83 @@
+{
+  "_note": "СЕКРЕТЫ вынесены вне OneDrive: %LOCALAPPDATA%\\zavod\\config.json. Здесь только НЕ-секреты.",
+  "vk_token": "",
+  "vk_group_id": "238878858",
+  "yt_client_secret": "",
+  "tg_bot_token": "",
+  "tg_channel": "",
+  "tg_admin_id": "",
+  "brain": "claude_code",
+  "model": "claude-sonnet-4-6",
+  "model_hard": "claude-opus-4-8",
+  "hard_chars": 20000,
+  "_note_credit": "Credit Meter: месячный кредит «мозга» в $ (0 = без лимита, только учёт). soft_stop — доля кредита, при которой мягко тормозим батч.",
+  "claude_monthly_credit_usd": 0,
+  "claude_credit_soft_stop": 0.9,
+  "watermark": "@narezkivid",
+  "watermark_title": "",
+  "watermark_text": false,
+  "watermark_image": "PATH/TO/FILE",
+  "watermark_image_pos": "top",
+  "watermark_image_scale": 0.92,
+  "watermark_image_opacity": 1.0,
+  "watermark_image_margin_y": 230,
+  "watermark_image_start": 2.5,
+  "cta": "",
+  "photo": {
+    "enabled": true,
+    "daily_budget_usd": 2.5,
+    "max_images_per_run": 8,
+    "flux_provider": "fal",
+    "flux_model": "flux-dev",
+    "image_size": "square_hd",
+    "vlm_qa": false,
+    "ai_label": false,
+    "mascot": true,
+    "kontext_model": "flux-pro/kontext",
+    "mascot_ref": "PATH/TO/FILE",
+    "brand": "",
+    "dedup": {
+      "enabled": true,
+      "mode": "warn",
+      "image_hamming_max": 6,
+      "text_jaccard_min": 0.8,
+      "scope": "channel",
+      "history_limit": 500,
+      "shingle_k": 3
+    },
+    "channels": [
+      {
+        "name": "recipes_ru",
+        "niche": "recipes",
+        "locale": "ru",
+        "platforms": [
+          "tg",
+          "vk"
+        ],
+        "target_tg": "@ReceptiDedPetra",
+        "vk_group_id": "239584273",
+        "vk_token": "",
+        "brand": "Дедушка Пётр",
+        "mode": "auto",
+        "posts_per_run": 2,
+        "posts_per_day": 5
+      },
+      {
+        "name": "psy_ru",
+        "niche": "psychology",
+        "locale": "ru",
+        "platforms": [
+          "tg",
+          "vk"
+        ],
+        "target_tg": "@vnutri_tebyaa",
+        "vk_group_id": "239584270",
+        "vk_token": "",
+        "brand": "",
+        "mode": "auto",
+        "posts_per_run": 2,
+        "posts_per_day": 5
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block body %}
+<h1><a href="/">← назад</a> · Ниша</h1>
+{% if error %}<p class="err">{{ error }}</p>{% endif %}
+<form method="post" action="/niches/save" class="card">
+  <div class="row">
+    <div><label>id (латиницей)</label><input name="id" value="{{ n.id or '' }}" required></div>
+    <div><label>Название</label><input name="title" value="{{ n.title or '' }}"></div>
+  </div>
+  <label>Промпт-шаблон тем (что просить у мозга)</label>
+  <textarea name="prompt" rows="5" required>{{ n.prompt or '' }}</textarea>
+  <label>Ограничения (необязательно)</label>
+  <input name="constraints" value="{{ n.constraints or '' }}">
+  <label>Стиль картинки (необязательно)</label>
+  <input name="image_style" value="{{ n.image_style or '' }}">
+  <div style="margin-top:8px"><label><input type="checkbox" name="active" style="width:auto" {% if n.active is not defined or n.active %}checked{% endif %}> активна</label></div>
+  <div style="margin-top:14px"><button type="submit">Сохранить</button></div>
+</form>
+{% endblock %}

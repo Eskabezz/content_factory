@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% block body %}
+<h1>Пульт завода <a class="btn ghost" href="/logout" style="float:right">Выйти</a></h1>
+
+<h2>Каналы <a class="btn" href="/channels/new">+ канал</a></h2>
+{% if channels %}
+<table><thead><tr><th>Канал</th><th>Ниша</th><th>TG</th><th>VK</th><th>в день</th><th>режим</th><th></th></tr></thead><tbody>
+{% for c in channels %}
+<tr>
+  <td>{{ c.name }} {% if not c.enabled %}<span class="muted">(выкл)</span>{% endif %}</td>
+  <td>{{ c.niche }}</td><td>{{ c.target_tg }}</td><td>{{ c.vk_group_id }}</td>
+  <td>{{ c.posts_per_day }}</td><td>{{ c.mode }}</td>
+  <td>
+    <a class="btn ghost" href="/channels/edit/{{ c.name }}">ред.</a>
+    <form method="post" action="/channels/delete" style="display:inline" onsubmit="return confirm('Удалить {{ c.name }}?')">
+      <input type="hidden" name="name" value="{{ c.name }}"><button class="btn ghost">удалить</button>
+    </form>
+  </td>
+</tr>
+{% endfor %}
+</tbody></table>
+{% else %}<p class="muted">Пока нет каналов.</p>{% endif %}
+
+<h2>Ниши <a class="btn" href="/niches/new">+ ниша</a></h2>
+{% if niches %}
+<table><thead><tr><th>id</th><th>Название</th><th>активна</th><th></th></tr></thead><tbody>
+{% for n in niches %}
+<tr><td>{{ n.id }}</td><td>{{ n.title }}</td><td>{{ "да" if n.active else "нет" }}</td>
+<td><a class="btn ghost" href="/niches/edit/{{ n.id }}">ред.</a></td></tr>
+{% endfor %}
+</tbody></table>
+{% else %}<p class="muted">Пока нет ниш.</p>{% endif %}
+{% endblock %}

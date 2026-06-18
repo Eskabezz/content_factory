@@ -1,0 +1,11 @@
+[Unit]
+Description=Zavod travel review schedule (3x/day MSK: 10:00 / 15:00 / 20:00)
+
+[Timer]
+OnCalendar=*-*-* 10:00 Europe/Moscow
+OnCalendar=*-*-* 15:00 Europe/Moscow
+OnCalendar=*-*-* 20:00 Europe/Moscow
+Persistent=true
+
+[Install]
+WantedBy=timers.target

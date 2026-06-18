@@ -1,0 +1,48 @@
+{% extends "base.html" %}{% block body %}
+<h1><a href="/">← назад</a> · Канал</h1>
+{% if error %}<p class="err">{{ error }}</p>{% endif %}
+<form method="post" action="/channels/save" class="card">
+  <div class="row">
+    <div><label>Имя (id канала)</label><input name="name" value="{{ ch.name or '' }}" required></div>
+    <div><label>Ниша</label>
+      <select name="niche">
+        {% for n in niches %}<option value="{{ n.id }}" {% if ch.niche==n.id %}selected{% endif %}>{{ n.title }}</option>{% endfor %}
+        {% if ch.niche and ch.niche not in (niches|map(attribute='id')|list) %}<option value="{{ ch.niche }}" selected>{{ ch.niche }}</option>{% endif %}
+      </select>
+    </div>
+    <div><label>Локаль</label><input name="locale" value="{{ ch.locale or 'ru' }}"></div>
+  </div>
+  <div class="row">
+    <div><label>TG канал (@handle)</label><input name="target_tg" value="{{ ch.target_tg or '' }}"></div>
+    <div><label>TG bot_token (пусто = общий)</label><input name="tg_bot_token" disabled placeholder="общий бот"></div>
+  </div>
+  <div class="row">
+    <div><label>VK group_id</label><input name="vk_group_id" value="{{ ch.vk_group_id or '' }}"></div>
+    <div><label>VK token (пусто = общий)</label><input name="vk_token" value="{{ ch.vk_token or '' }}"></div>
+  </div>
+  <div class="row">
+    <div><label>Постов за прогон</label><input name="posts_per_run" type="number" value="{{ ch.posts_per_run or 2 }}"></div>
+    <div><label>Постов в день</label><input name="posts_per_day" type="number" value="{{ ch.posts_per_day or 5 }}"></div>
+    <div><label>Режим</label><select name="mode">
+      <option value="auto" {% if ch.mode!='review' %}selected{% endif %}>auto</option>
+      <option value="review" {% if ch.mode=='review' %}selected{% endif %}>review</option>
+    </select></div>
+  </div>
+  <div><label><input type="checkbox" name="enabled" style="width:auto" {% if ch.enabled is not defined or ch.enabled %}checked{% endif %}> включён</label></div>
+  <input type="hidden" name="brand" value="{{ ch.brand or '' }}">
+  <div style="margin-top:14px">
+    <button type="submit">Сохранить</button>
+    <button type="button" class="btn ghost" onclick="pingTokens()">Проверить API</button>
+    <span id="pingres" class="muted"></span>
+  </div>
+</form>
+<script>
+async function pingTokens(){
+  const f=document.forms[0], q=new URLSearchParams();
+  q.set('target_tg', f.target_tg.value); q.set('vk_group_id', f.vk_group_id.value); q.set('vk_token', f.vk_token.value);
+  document.getElementById('pingres').textContent='проверяю…';
+  const r=await fetch('/api/ping?'+q.toString()); const j=await r.json();
+  document.getElementById('pingres').textContent=(j.tg||'')+' '+(j.vk||'');
+}
+</script>
+{% endblock %}

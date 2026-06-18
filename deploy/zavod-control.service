@@ -1,0 +1,16 @@
+[Unit]
+Description=Zavod control panel (FastAPI)
+After=network.target
+
+[Service]
+User=zavod
+WorkingDirectory=/opt/zavod/app
+Environment=ZAVOD_CONTROL_PASSWORD=ПОМЕНЯЙ_МЕНЯ
+Environment=ZAVOD_CONTROL_SECRET=ПОМЕНЯЙ_СЛУЧАЙНОЙ_СТРОКОЙ
+Environment=PATH=/home/zavod/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStartPre=/usr/bin/python3 -m control.seed_niches
+ExecStart=/usr/bin/python3 -m uvicorn control.app:app --host 127.0.0.1 --port 8766
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

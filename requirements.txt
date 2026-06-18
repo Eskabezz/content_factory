@@ -1,0 +1,14 @@
+# Основные зависимости (pip)
+aiogram
+fastapi
+uvicorn
+starlette
+jinja2
+requests
+Pillow
+customtkinter
+
+# Системные инструменты (ставятся отдельно, не через pip):
+#   ffmpeg, yt-dlp
+# Опционально (если используются соответствующие провайдеры):
+#   faster-whisper, anthropic, openai

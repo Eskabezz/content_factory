@@ -1,0 +1,13 @@
+[Unit]
+Description=Zavod travel review push (generate one travel post, DM to admin with buttons)
+After=network.target
+OnFailure=zavod-alert@%n.service
+
+[Service]
+Type=oneshot
+User=zavod
+WorkingDirectory=/opt/zavod/app
+Environment=HOME=/var/lib/zavod
+Environment=PATH=/var/lib/zavod/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/opt/zavod/run_travel_review.sh
+TimeoutStartSec=900

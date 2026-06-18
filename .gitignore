@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# бэкапы/временное
+_backup_*/
+*.bak
+*.bak_*
+
+# крупные бинарные медиа (вход/выход видео-завода + ассеты) — не в git
+исходники/
+готовое/
+музыка/
+звуки/
+начало/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.mp3
+*.wav
+
+# СЕКРЕТЫ и локальное состояние — НИКОГДА в git
+app/ЗАПОЛНИ_ТУТ.txt
+ЗАПОЛНИ_ТУТ.txt
+app/bot_state.json
+app/bot_users.json
+*_users.json
+*_state.json
+
+# локальное состояние Claude / IDE
+.claude/settings.local.json
+.idea/
+.vscode/
+
+# локальный конфиг с путями (только example в репозитории)
+app/config.json
