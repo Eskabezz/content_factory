@@ -1,63 +1,64 @@
-# 🎬 Контент-завод
+# 🎬 Content Factory
 
-Автоматизированная контент-фабрика на **Python**: Telegram-бот нарезает вертикальные видео-шортсы и автопостит AI-генерируемые фото-посты в **Telegram, VK и Pinterest** по расписанию.
+An automated content pipeline in **Python**: a Telegram bot that cuts vertical
+video shorts and auto-publishes AI-generated photo posts to **Telegram, VK and
+Pinterest** on a schedule.
 
-> Pet-проект для автоматизации собственного контент-продакшена: ведёт **10+ каналов**, обработано **500+ роликов**. Ручная нарезка часового видео занимала 2+ часа — теперь делается автоматически.
+> Pet project built to automate my own content production: runs **10+ channels**,
+> **500+ clips** processed. Manually editing a one-hour video used to take 2+ hours —
+> now it happens automatically.
 
-## Возможности
+## Features
 
-**Видео-конвейер**
-- Скачивание исходника (yt-dlp) и субтитров
-- Автовыбор «горячих» моментов через LLM (Claude) + анализ аудио-всплесков
-- Вертикальная нарезка (FFmpeg), авто-субтитры (faster-whisper), хук, водяной знак, музыка
-- Telegram-бот: очередь задач, выдача роликов
+**Video pipeline**
+- Downloads the source (yt-dlp) and subtitles
+- Picks the "hot" moments via an LLM (Claude) + audio-peak analysis
+- Vertical cutting (FFmpeg), auto-subtitles (faster-whisper), hook, watermark, music
+- Telegram bot: task queue and clip delivery
 
-**Фото-завод**
-- Тема → текст (Claude) → изображение (Flux / fal.ai) → карточка (Pillow)
-- QA-этап + дедупликация контента (perceptual hash)
-- Модерация в Telegram (✅ / 🔁 / ❌) → автопостинг в TG / VK / Pinterest
-- Контроль бюджета на AI, сбор статистики
+**Photo factory**
+- Topic → copy (Claude) → image (Flux / fal.ai) → card render (Pillow)
+- QA stage + content deduplication (perceptual hash)
+- Moderation in Telegram (✅ / 🔁 / ❌) → auto-posting to TG / VK / Pinterest
+- AI budget control and stats collection
 
-**Веб-панель (FastAPI)**
-- Вход по паролю, управление каналами и нишами, мониторинг токенов
+**Web control panel (FastAPI)**
+- Password login, channel & niche management, token monitoring
 
-## 🧱 Стек
+## 🧱 Stack
 
 Python 3.11 · aiogram · FastAPI · Starlette · Jinja2 · SQLite · Pillow · requests · customtkinter
-**AI:** интеграция LLM (Claude / OpenAI API), генерация изображений fal.ai (Flux)
-**Видео:** yt-dlp, FFmpeg, faster-whisper
-**Инфраструктура:** pytest, деплой на Linux-VPS (systemd)
+**AI:** LLM integration (Claude / OpenAI API), image generation via fal.ai (Flux)
+**Video:** yt-dlp, FFmpeg, faster-whisper
+**Infra:** pytest, deployed to a Linux VPS (systemd)
 
-## 📁 Структура
+## 📁 Structure
 
 ```
-app/            ядро видео-конвейера
-app/photo/      фото-завод (генерация, QA, публикация)
-app/control/    веб-панель управления (FastAPI)
-deploy/         systemd-юниты и таймеры
+app/            video pipeline core
+app/photo/      photo factory (generation, QA, publishing)
+app/control/    web control panel (FastAPI)
+deploy/         systemd units & timers
 ```
 
-## ▶️ Запуск
+## ▶️ Running
 
 ```bash
 pip install -r requirements.txt
-# дополнительно нужны системные инструменты: ffmpeg, yt-dlp
+# also requires system tools: ffmpeg, yt-dlp
 
-cp app/config.example.json app/config.json   # заполнить токены (НЕ коммитить!)
-python app/bot.py            # Telegram-бот видео-завода
-python -m app.control.app    # веб-панель управления
+cp app/config.example.json app/config.json   # fill in tokens (do NOT commit!)
+python app/bot.py            # video factory Telegram bot
+python -m app.control.app    # web control panel
 ```
 
-## 🧪 Тесты
+## 🧪 Tests
 
 ```bash
 pytest
 ```
 
-## 🔐 Секреты
+## 🔐 Secrets
 
-API-ключи и токены хранятся **вне репозитория** (исключены в `.gitignore`). В `config.json` — только несекретные настройки; шаблон конфига — `config.example.json`.
-
-## 📸 Скриншоты
-
-_TODO: добавить скриншоты Telegram-бота и веб-панели._
+API keys and tokens are kept **outside the repository** (excluded via `.gitignore`).
+`config.json` holds only non-secret settings; the template is `config.example.json`.
